@@ -1,0 +1,23 @@
+{
+  "type": "object",
+  "properties": {
+    "review": {
+      "type": "object",
+      "properties": {
+        "sentiment": { "type": "string" },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "aspect_sentiment": {
+          "type": ["object", "null"],
+          "additionalProperties": { "type": "string" }
+        }
+      },
+      "required": ["sentiment", "tags", "aspect_sentiment"],
+      "additionalProperties": false
+    }
+  },
+  "required": ["review"],
+  "additionalProperties": false
+}

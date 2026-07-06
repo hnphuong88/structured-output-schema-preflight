@@ -1,0 +1,93 @@
+name: Structured output schema issue
+description: Report a structured-output JSON Schema compatibility issue.
+title: "[Schema] "
+labels: ["schema", "structured-outputs"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please include the actual JSON Schema sent to the provider. Do not paste API keys, private prompts, customer data, or full production logs.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: One sentence describing what failed.
+    validations:
+      required: true
+  - type: input
+    id: provider
+    attributes:
+      label: Provider/API surface
+      placeholder: "OpenAI Responses API, Azure OpenAI, Vercel AI SDK, OpenAI-compatible provider, etc."
+    validations:
+      required: true
+  - type: input
+    id: model
+    attributes:
+      label: Model
+      placeholder: "gpt-4o, gpt-4.1, gpt-5.x, o3-mini, etc."
+    validations:
+      required: false
+  - type: textarea
+    id: versions
+    attributes:
+      label: SDK/framework versions
+      description: Include direct provider SDK and wrapper SDK/framework versions.
+      placeholder: |
+        openai: ...
+        @ai-sdk/openai: ...
+        zod: ...
+        pydantic: ...
+    validations:
+      required: true
+  - type: textarea
+    id: error
+    attributes:
+      label: Exact error
+      render: text
+      description: Paste the smallest schema error message with context/path.
+    validations:
+      required: true
+  - type: textarea
+    id: generated-schema
+    attributes:
+      label: Generated JSON Schema sent to the provider
+      render: json
+      description: Paste the actual wire schema, not only the source Zod/Pydantic model.
+    validations:
+      required: true
+  - type: textarea
+    id: source-schema
+    attributes:
+      label: Source schema
+      render: text
+      description: Smallest Zod/Pydantic/source schema that generates the issue.
+    validations:
+      required: false
+  - type: textarea
+    id: minimal-call
+    attributes:
+      label: Minimal provider call
+      render: text
+      description: One model call with unrelated app code removed.
+    validations:
+      required: false
+  - type: checkboxes
+    id: preflight
+    attributes:
+      label: Preflight checks
+      options:
+        - label: Every object property is listed in `required`.
+          required: false
+        - label: Every object has `additionalProperties: false`.
+          required: false
+        - label: Optional fields are represented intentionally, usually with nullable unions.
+          required: false
+        - label: Root schema is not `anyOf`.
+          required: false
+        - label: Defaults, transforms, refs, rich validation keywords, and deep nesting were removed or tested separately.
+          required: false
+        - label: The same schema was tested with the direct provider SDK, without wrapper SDKs.
+          required: false
+        - label: Provider/model/wrapper versions are pinned in the repro.
+          required: false

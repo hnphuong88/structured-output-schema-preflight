@@ -1,0 +1,23 @@
+{
+  "bad_for_strict_outputs": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string" },
+      "notes": { "type": "string" }
+    },
+    "required": ["name"],
+    "additionalProperties": false
+  },
+  "better_for_strict_outputs": {
+    "type": "object",
+    "properties": {
+      "name": { "type": "string" },
+      "notes": {
+        "type": ["string", "null"],
+        "description": "Use null when notes are not available."
+      }
+    },
+    "required": ["name", "notes"],
+    "additionalProperties": false
+  }
+}

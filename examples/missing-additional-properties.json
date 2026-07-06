@@ -1,0 +1,31 @@
+{
+  "bad": {
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" }
+        },
+        "required": ["title"]
+      }
+    },
+    "required": ["task"],
+    "additionalProperties": false
+  },
+  "better": {
+    "type": "object",
+    "properties": {
+      "task": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" }
+        },
+        "required": ["title"],
+        "additionalProperties": false
+      }
+    },
+    "required": ["task"],
+    "additionalProperties": false
+  }
+}
